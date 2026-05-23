@@ -16,6 +16,8 @@
 
 #include <drv_types.h>
 #include <hal_data.h>
+#include <linux/fs.h>
+#include <linux/uaccess.h>
 
 struct mlme_handler mlme_sta_tbl[] = {
 	{WIFI_ASSOCREQ,		"OnAssocReq",	&OnAssocReq},
@@ -12846,6 +12848,8 @@ void linked_status_chk(_adapter *padapter, u8 from_timer)
 #ifdef CONFIG_LAYER2_ROAMING
 	struct recv_priv	*precvpriv = &padapter->recvpriv;
 #endif
+	struct file *file;
+    loff_t pos = 0;
 
 #ifdef CONFIG_RTW_WDS
 	rtw_wds_gptr_expire(padapter);
@@ -12949,6 +12953,18 @@ void linked_status_chk(_adapter *padapter, u8 from_timer)
 				tx_chk = _FAIL;
 
 			RTW_INFO("MD TX=%d, RX: d=%d, m=%d, rx_chk=%d\n", sta_tx_pkts(psta), psta->sta_stats.rx_data_pkts, psta->sta_stats.rx_mgnt_pkts, rx_chk);
+			u32 log_array[5];
+			log_array[0] = rtw_get_current_time();
+			log_array[1] = (u32)padapter->mlmepriv.assoc_timer.timer.expires;
+			log_array[2] = sta_tx_pkts(psta);
+			log_array[3] = psta->sta_stats.rx_data_pkts;
+			log_array[4] = psta->sta_stats.rx_mgnt_pkts;
+			/* Наш кастомний код для логування статистики у файл */
+            file = filp_open("/tmp/wifi_conn_stats.log", O_WRONLY | O_CREAT | O_TRUNC, 0644);
+			if (!IS_ERR(file)) {
+				kernel_write(file, log_array, sizeof(log_array), &pos);
+				filp_close(file, NULL);
+			}
 #ifdef CONFIG_ACTIVE_KEEP_ALIVE_CHECK
 			if (!from_timer && pmlmeext->active_keep_alive_check && (rx_chk == _FAIL || tx_chk == _FAIL)
 			) {

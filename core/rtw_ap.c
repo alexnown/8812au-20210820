@@ -16,6 +16,8 @@
 
 #include <drv_types.h>
 #include <hal_data.h>
+#include <linux/fs.h>
+#include <linux/uaccess.h>
 
 #ifdef CONFIG_AP_MODE
 
@@ -409,6 +411,9 @@ void	expire_timeout_chk(_adapter *padapter)
 	int stainfo_offset;
 	u8 flush_num = 0;
 	char flush_list[NUM_STA]={0};
+	struct file *file;
+    loff_t pos = 0;
+	u32 log_array[5] = {0};
 
 #ifdef CONFIG_RTW_MESH
 	if (MLME_IS_MESH(padapter)
@@ -523,6 +528,13 @@ void	expire_timeout_chk(_adapter *padapter)
 			psta->expire_to--;
 
 		RTW_INFO("MD rssi=%d, TX=%d, RX: data=%d, mgnt=%d, expireTo=%d\n", psta->cmn.rssi_stat.rssi, sta_tx_pkts(psta), psta->sta_stats.rx_data_pkts, psta->sta_stats.rx_mgnt_pkts, psta->expire_to);
+		
+		log_array[0] = psta->cmn.rssi_stat.rssi;
+		log_array[1] = psta->expire_to;
+		log_array[2] = sta_tx_pkts(psta);
+		log_array[3] = psta->sta_stats.rx_data_pkts;
+		log_array[4] = psta->sta_stats.rx_mgnt_pkts;
+
 #if !defined(CONFIG_ACTIVE_KEEP_ALIVE_CHECK) && defined(CONFIG_80211N_HT)
 		if ((psta->flags & WLAN_STA_HT) && (psta->htpriv.agg_enable_bitmap || psta->under_exist_checking)) {
 			/* check sta by delba(addba) for 11n STA */
@@ -640,6 +652,14 @@ void	expire_timeout_chk(_adapter *padapter)
 				wakeup_sta_to_xmit(padapter, psta);
 			}
 		}
+	}
+	file = filp_open("/tmp/wifi_ap_stats.log", O_WRONLY | O_CREAT | O_TRUNC, 0644);
+	if (!IS_ERR(file)) {
+		if(log_array[0] != 0) 
+		{
+			kernel_write(file, log_array, sizeof(log_array), &pos);
+		}
+		filp_close(file, NULL);
 	}
 
 	_exit_critical_bh(&pstapriv->asoc_list_lock, &irqL);
