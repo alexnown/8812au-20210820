@@ -522,6 +522,7 @@ void	expire_timeout_chk(_adapter *padapter)
 		} else
 			psta->expire_to--;
 
+		RTW_INFO("MD rssi=%d, TX=%d, RX: data=%d, mgnt=%d, expireTo=%d\n", psta->cmn.rssi_stat.rssi, sta_tx_pkts(psta), psta->sta_stats.rx_data_pkts, psta->sta_stats.rx_mgnt_pkts, psta->expire_to);
 #if !defined(CONFIG_ACTIVE_KEEP_ALIVE_CHECK) && defined(CONFIG_80211N_HT)
 		if ((psta->flags & WLAN_STA_HT) && (psta->htpriv.agg_enable_bitmap || psta->under_exist_checking)) {
 			/* check sta by delba(addba) for 11n STA */

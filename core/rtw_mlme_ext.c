@@ -12948,6 +12948,7 @@ void linked_status_chk(_adapter *padapter, u8 from_timer)
 			if (sta_last_tx_pkts(psta) == sta_tx_pkts(psta))
 				tx_chk = _FAIL;
 
+			RTW_INFO("MD TX=%d, RX: d=%d, m=%d, rx_chk=%d\n", sta_tx_pkts(psta), psta->sta_stats.rx_data_pkts, psta->sta_stats.rx_mgnt_pkts, rx_chk);
 #ifdef CONFIG_ACTIVE_KEEP_ALIVE_CHECK
 			if (!from_timer && pmlmeext->active_keep_alive_check && (rx_chk == _FAIL || tx_chk == _FAIL)
 			) {
@@ -12981,6 +12982,7 @@ void linked_status_chk(_adapter *padapter, u8 from_timer)
 					issue_probereq_ex(padapter, &pmlmeinfo->network.Ssid, psta->cmn.mac_addr, 0, 0, 3, 1);
 
 				if ((tx_chk != _SUCCESS && pmlmeinfo->link_count++ == link_count_limit) || rx_chk != _SUCCESS) {
+					RTW_INFO("MD issue_nulldata tx_chk=%d (link_count=%d [%d]), rx_chk=%d\n", tx_chk, pmlmeinfo->link_count, link_count_limit,rx_chk);
 					if (rtw_mi_check_fwstate(padapter, WIFI_UNDER_SURVEY))
 						tx_chk = issue_nulldata(padapter, psta->cmn.mac_addr, 1, 3, 1);
 					else
@@ -13028,6 +13030,7 @@ bypass_active_keep_alive:
 
 			if (rx_chk == _FAIL) {
 				pmlmeext->retry++;
+				RTW_INFO("%s issue_nulldata FAIL, disconnect soon(%d), limit=%d\n", __FUNCTION__, pmlmeext->retry, rx_chk_limit);				
 				if (pmlmeext->retry > rx_chk_limit) {
 					RTW_PRINT(FUNC_ADPT_FMT" disconnect or roaming\n",
 						  FUNC_ADPT_ARG(padapter));

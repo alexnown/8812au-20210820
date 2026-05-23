@@ -715,7 +715,7 @@ void rtw_hal_turbo_edca(_adapter *adapter)
 				EDCA_BE_UL = 0x5ea42b;
 				EDCA_BE_DL = 0x5ea42b;
 
-				RTW_DBG("8812A: EDCA_BE_UL=0x%x EDCA_BE_DL =0x%x\n", EDCA_BE_UL, EDCA_BE_DL);
+				//RTW_DBG("8812A: EDCA_BE_UL=0x%x EDCA_BE_DL =0x%x\n", EDCA_BE_UL, EDCA_BE_DL);
 			}
 
 			if (interface_type == RTW_PCIE &&
@@ -1744,7 +1744,7 @@ static u8 _rtw_phydm_pwr_tracking_rate_check(_adapter *adapter)
 					tx_rate = if_tx_rate;
 				}
 			}
-			RTW_DBG("%s i=%d if_tx_rate =0x%x\n", __func__, i, if_tx_rate);
+			//RTW_DBG("%s i=%d if_tx_rate =0x%x\n", __func__, i, if_tx_rate);
 		}
 	}
 
@@ -1752,7 +1752,7 @@ static u8 _rtw_phydm_pwr_tracking_rate_check(_adapter *adapter)
 	if (tx_rate == 0xFF)
 		tx_rate = IEEE80211_OFDM_RATE_6MB;
 
-	RTW_DBG("%s tx_low_rate (unlinked to any AP)=0x%x\n", __func__, tx_rate);
+	//RTW_DBG("%s tx_low_rate (unlinked to any AP)=0x%x\n", __func__, tx_rate);
 	return tx_rate;
 }
 
