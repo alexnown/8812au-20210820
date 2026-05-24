@@ -270,6 +270,7 @@ struct phydm_perpkt_info_struct {
 	u8		is_packet_beacon:1;		/*boolean*/
 	u8		is_to_self:1;				/*boolean*/
 	u8		ppdu_cnt;
+	void *priv_ant_stats;
 };
 
 /*--------------------Export global variable----------------------------*/

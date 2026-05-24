@@ -413,7 +413,7 @@ void	expire_timeout_chk(_adapter *padapter)
 	char flush_list[NUM_STA]={0};
 	struct file *file;
     loff_t pos = 0;
-	u32 log_array[5] = {0};
+	u32 log_array[7] = {0};
 
 #ifdef CONFIG_RTW_MESH
 	if (MLME_IS_MESH(padapter)
@@ -527,6 +527,26 @@ void	expire_timeout_chk(_adapter *padapter)
 		} else
 			psta->expire_to--;
 
+		u32 avg_rssi_a = 0;
+        u32 avg_rssi_b = 0;
+		{
+            /* Рахуємо середнє, якщо пакети були */
+            if (psta->ant_stats.count_rssi_a > 0) {
+                avg_rssi_a = psta->ant_stats.sum_rssi_a / psta->ant_stats.count_rssi_a;
+            }
+            if (psta->ant_stats.count_rssi_b > 0) {
+                avg_rssi_b = psta->ant_stats.sum_rssi_b / psta->ant_stats.count_rssi_b;
+            }
+
+            /* Виводимо детальну статистику антен у системний лог (dmesg) */
+            RTW_INFO("[Ant A]:RSSI=%d%% (pkts: %u) | [Ant B]: RSSI=%d%% (pkts: %u)\n",
+                     avg_rssi_a, psta->ant_stats.count_rssi_a,
+                     avg_rssi_b, psta->ant_stats.count_rssi_b);
+
+            /* ОБНУЛЯЄМО ЛІЧИЛЬНИКИ для наступного періоду моніторингу */
+            _rtw_memset(&psta->ant_stats, 0, sizeof(struct antenna_rssi_stats));
+        }
+
 		RTW_INFO("MD rssi=%d, TX=%d, RX: data=%d, mgnt=%d, expireTo=%d, fixRate=%d,raMode=%d\n", psta->cmn.rssi_stat.rssi, sta_tx_pkts(psta), psta->sta_stats.rx_data_pkts, psta->sta_stats.rx_mgnt_pkts, psta->expire_to, padapter->fix_rate, psta->cmn.ra_info.curr_tx_rate);
 		
 		log_array[0] = psta->cmn.rssi_stat.rssi;
@@ -534,6 +554,8 @@ void	expire_timeout_chk(_adapter *padapter)
 		log_array[2] = sta_tx_pkts(psta);
 		log_array[3] = psta->sta_stats.rx_data_pkts;
 		log_array[4] = psta->sta_stats.rx_mgnt_pkts;
+		log_array[5] = avg_rssi_a;
+		log_array[6] = avg_rssi_b;
 
 #if !defined(CONFIG_ACTIVE_KEEP_ALIVE_CHECK) && defined(CONFIG_80211N_HT)
 		if ((psta->flags & WLAN_STA_HT) && (psta->htpriv.agg_enable_bitmap || psta->under_exist_checking)) {

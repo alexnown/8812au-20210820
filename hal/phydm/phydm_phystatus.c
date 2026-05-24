@@ -3169,6 +3169,19 @@ boolean odm_phy_status_query(struct dm_struct *dm,
 		dm->rssi_c = phy_info->rx_mimo_signal_strength[RF_PATH_C];
 		dm->rssi_d = phy_info->rx_mimo_signal_strength[RF_PATH_D];
 
+		if(pktinfo->priv_ant_stats) 
+		{
+			struct antenna_rssi_stats *stats = (struct antenna_rssi_stats *)pktinfo->priv_ant_stats;
+			if (dm->rssi_a > 0) {
+            	stats->sum_rssi_a += dm->rssi_a;
+            	stats->count_rssi_a++;
+			}
+			if (dm->rssi_b > 0) {
+				stats->sum_rssi_b += dm->rssi_b;
+				stats->count_rssi_b++;
+			}
+		}
+
 		if (rate >= ODM_RATE6M && rate <= ODM_RATE54M)
 			dm->rxsc_l = (s8)phy_info->rxsc;
 		else if (phy_info->band_width == CHANNEL_WIDTH_20)

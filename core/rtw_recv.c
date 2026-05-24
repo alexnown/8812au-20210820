@@ -4680,6 +4680,11 @@ void rx_query_phy_status(
 	}
 	pkt_info.data_rate = pattrib->data_rate;
 
+	if (psta) {
+    	pkt_info.priv_ant_stats = (void *)&psta->ant_stats;
+	} else {
+		pkt_info.priv_ant_stats = NULL;
+	}
 	odm_phy_status_query(&pHalData->odmpriv, p_phy_info, pphy_status, &pkt_info);
 
 	/* If bw is initial value, get from phy status */

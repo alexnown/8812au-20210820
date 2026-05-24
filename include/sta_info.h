@@ -262,6 +262,13 @@ struct rtw_atlm_param {
 };
 #endif
 
+struct antenna_rssi_stats {
+    u64 sum_rssi_a;
+    u64 sum_rssi_b;
+    u32 count_rssi_a;
+    u32 count_rssi_b;
+};
+
 struct sta_info {
 
 	_lock	lock;
@@ -529,6 +536,7 @@ struct sta_info {
 	u8 tx_q_enable;
 	struct __queue tx_queue;
 	_workitem tx_q_work;
+	struct antenna_rssi_stats ant_stats;
 };
 
 #ifdef CONFIG_RTW_MESH
