@@ -527,7 +527,7 @@ void	expire_timeout_chk(_adapter *padapter)
 		} else
 			psta->expire_to--;
 
-		RTW_INFO("MD rssi=%d, TX=%d, RX: data=%d, mgnt=%d, expireTo=%d\n", psta->cmn.rssi_stat.rssi, sta_tx_pkts(psta), psta->sta_stats.rx_data_pkts, psta->sta_stats.rx_mgnt_pkts, psta->expire_to);
+		RTW_INFO("MD rssi=%d, TX=%d, RX: data=%d, mgnt=%d, expireTo=%d, fixRate=%d,raMode=%d\n", psta->cmn.rssi_stat.rssi, sta_tx_pkts(psta), psta->sta_stats.rx_data_pkts, psta->sta_stats.rx_mgnt_pkts, psta->expire_to, padapter->fix_rate, psta->cmn.ra_info.curr_tx_rate);
 		
 		log_array[0] = psta->cmn.rssi_stat.rssi;
 		log_array[1] = psta->expire_to;

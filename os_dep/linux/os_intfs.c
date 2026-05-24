@@ -1000,6 +1000,12 @@ int rtw_fw_param_init = 1;
 module_param(rtw_fw_param_init, int, 0644);
 #endif
 
+#ifdef CONFIG_SET_TX_MOD_FIX_RATE
+int rtw_tx_mod_fix_rate = 0xFF;
+module_param(rtw_tx_mod_fix_rate, int, 0644);
+MODULE_PARM_DESC(rtw_tx_mod_fix_rate, "Fixed tx modulation type 0-1 DSSS, 2-3 CCK etc");
+#endif
+
 #ifdef CONFIG_TDMADIG
 int rtw_tdmadig_en = 1;
 /*
@@ -3009,7 +3015,11 @@ u8 rtw_init_drv_sw(_adapter *padapter)
 	}
 
 	padapter->setband = WIFI_FREQUENCY_BAND_AUTO;
+#ifdef CONFIG_SET_TX_MOD_FIX_RATE
+	padapter->fix_rate = (u8)rtw_tx_mod_fix_rate;
+#else
 	padapter->fix_rate = 0xFF;
+#endif
 	padapter->power_offset = 0;
 	padapter->rsvd_page_offset = 0;
 	padapter->rsvd_page_num = 0;

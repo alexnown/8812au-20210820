@@ -27,7 +27,7 @@
 
 #define CONFIG_USB_HCI
 
-
+#define CONFIG_SET_TX_MOD_FIX_RATE
 #define PLATFORM_LINUX
 
 

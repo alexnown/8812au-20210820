@@ -12952,7 +12952,7 @@ void linked_status_chk(_adapter *padapter, u8 from_timer)
 			if (sta_last_tx_pkts(psta) == sta_tx_pkts(psta))
 				tx_chk = _FAIL;
 
-			RTW_INFO("MD TX=%d, RX: d=%d, m=%d, rx_chk=%d\n", sta_tx_pkts(psta), psta->sta_stats.rx_data_pkts, psta->sta_stats.rx_mgnt_pkts, rx_chk);
+			RTW_INFO("MD TX=%d, RX: d=%d, m=%d, rx_chk=%d, fixRate=%d, raMode=%d\n", sta_tx_pkts(psta), psta->sta_stats.rx_data_pkts, psta->sta_stats.rx_mgnt_pkts, rx_chk, padapter->fix_rate, psta->cmn.ra_info.curr_tx_rate);
 			u32 log_array[5];
 			log_array[0] = rtw_get_current_time();
 			log_array[1] = (u32)padapter->mlmepriv.assoc_timer.timer.expires;
