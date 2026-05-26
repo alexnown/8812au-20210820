@@ -12952,33 +12952,26 @@ void linked_status_chk(_adapter *padapter, u8 from_timer)
 			if (sta_last_tx_pkts(psta) == sta_tx_pkts(psta))
 				tx_chk = _FAIL;
 
+			u32 avg_rssi_a = 0;
+			u32 avg_rssi_b = 0;
 			{
-				u32 avg_rssi_a = 0;
-				u32 avg_rssi_b = 0;
-
-				/* Рахуємо середнє, якщо пакети були */
 				if (psta->ant_stats.count_rssi_a > 0) {
 					avg_rssi_a = psta->ant_stats.sum_rssi_a / psta->ant_stats.count_rssi_a;
 				}
 				if (psta->ant_stats.count_rssi_b > 0) {
 					avg_rssi_b = psta->ant_stats.sum_rssi_b / psta->ant_stats.count_rssi_b;
 				}
-
-				/* Виводимо детальну статистику антен у системний лог (dmesg) */
-				RTW_INFO("[Ant A]:RSSI=%d%% (pkts: %u) | [Ant B]: RSSI=%d%% (pkts: %u)\n",
-						avg_rssi_a, psta->ant_stats.count_rssi_a,
-						avg_rssi_b, psta->ant_stats.count_rssi_b);
-
-				/* ОБНУЛЯЄМО ЛІЧИЛЬНИКИ для наступного періоду моніторингу */
 				_rtw_memset(&psta->ant_stats, 0, sizeof(struct antenna_rssi_stats));
        		}
 			RTW_INFO("MD TX=%d, RX: d=%d, m=%d, rx_chk=%d, fixRate=%d, raMode=%d\n", sta_tx_pkts(psta), psta->sta_stats.rx_data_pkts, psta->sta_stats.rx_mgnt_pkts, rx_chk, padapter->fix_rate, psta->cmn.ra_info.curr_tx_rate);
-			u32 log_array[5];
+			u32 log_array[7];
 			log_array[0] = rtw_get_current_time();
 			log_array[1] = (u32)padapter->mlmepriv.assoc_timer.timer.expires;
 			log_array[2] = sta_tx_pkts(psta);
 			log_array[3] = psta->sta_stats.rx_data_pkts;
 			log_array[4] = psta->sta_stats.rx_mgnt_pkts;
+			log_array[5] = avg_rssi_a;
+			log_array[6] = avg_rssi_b;
 			/* Наш кастомний код для логування статистики у файл */
             file = filp_open("/tmp/wifi_conn_stats.log", O_WRONLY | O_CREAT | O_TRUNC, 0644);
 			if (!IS_ERR(file)) {
