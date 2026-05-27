@@ -265,8 +265,17 @@ struct rtw_atlm_param {
 struct antenna_rssi_stats {
     u64 sum_rssi_a;
     u64 sum_rssi_b;
-    u32 count_rssi_a;
-    u32 count_rssi_b;
+
+	s64 sum_evm_a;
+    s64 sum_evm_b;
+    
+    s64 sum_snr_a;
+    s64 sum_snr_b;
+
+    u32 count_a;
+    u32 count_b;
+	u32 debug_err;
+	u32 debug_zero;
 };
 
 struct sta_info {

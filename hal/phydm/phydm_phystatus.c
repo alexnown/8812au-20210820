@@ -3169,17 +3169,21 @@ boolean odm_phy_status_query(struct dm_struct *dm,
 		dm->rssi_c = phy_info->rx_mimo_signal_strength[RF_PATH_C];
 		dm->rssi_d = phy_info->rx_mimo_signal_strength[RF_PATH_D];
 
-		if(pktinfo->priv_ant_stats) 
+		if(pktinfo->priv_ant_stats && !(pktinfo->is_packet_beacon)) 
 		{
 			struct antenna_rssi_stats *stats = (struct antenna_rssi_stats *)pktinfo->priv_ant_stats;
 			if (dm->rssi_a > 0) {
-            	stats->sum_rssi_a += dm->rssi_a;
-            	stats->count_rssi_a++;
-			}
-			if (dm->rssi_b > 0) {
-				stats->sum_rssi_b += dm->rssi_b;
-				stats->count_rssi_b++;
-			}
+                stats->sum_rssi_a += dm->rssi_a;
+                stats->sum_evm_a += phy_info->rx_mimo_signal_quality[RF_PATH_A];
+                stats->sum_snr_a += phy_info->rx_snr[RF_PATH_A];
+                stats->count_a++;
+            }           
+            if (dm->rssi_b > 0) {
+                stats->sum_rssi_b += dm->rssi_b;
+                stats->sum_evm_b += phy_info->rx_mimo_signal_quality[RF_PATH_B];
+                stats->sum_snr_b += phy_info->rx_snr[RF_PATH_B];
+                stats->count_b++;
+            }
 		}
 
 		if (rate >= ODM_RATE6M && rate <= ODM_RATE54M)

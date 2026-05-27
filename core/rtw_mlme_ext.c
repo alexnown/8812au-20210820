@@ -12954,17 +12954,25 @@ void linked_status_chk(_adapter *padapter, u8 from_timer)
 
 			u32 avg_rssi_a = 0;
 			u32 avg_rssi_b = 0;
+			s32 avg_snr_a = 0;
+			s32 avg_snr_b = 0;
+			s32 avg_evm_a = 0;
+			s32 avg_evm_b = 0;
 			{
-				if (psta->ant_stats.count_rssi_a > 0) {
-					avg_rssi_a = psta->ant_stats.sum_rssi_a / psta->ant_stats.count_rssi_a;
+				if (psta->ant_stats.count_a > 0) {
+					avg_rssi_a = psta->ant_stats.sum_rssi_a / psta->ant_stats.count_a;
+					avg_snr_a = (s32)(psta->ant_stats.sum_snr_a / psta->ant_stats.count_a);
+					avg_evm_a = (s32)(psta->ant_stats.sum_evm_a / psta->ant_stats.count_a);
 				}
-				if (psta->ant_stats.count_rssi_b > 0) {
-					avg_rssi_b = psta->ant_stats.sum_rssi_b / psta->ant_stats.count_rssi_b;
+				if (psta->ant_stats.count_b > 0) {
+					avg_rssi_b = psta->ant_stats.sum_rssi_b / psta->ant_stats.count_b;
+					avg_snr_b = (s32)(psta->ant_stats.sum_snr_b / psta->ant_stats.count_b);
+					avg_evm_b = (s32)(psta->ant_stats.sum_evm_b / psta->ant_stats.count_b);
 				}
 				_rtw_memset(&psta->ant_stats, 0, sizeof(struct antenna_rssi_stats));
        		}
 			RTW_INFO("MD TX=%d, RX: d=%d, m=%d, rx_chk=%d, fixRate=%d, raMode=%d\n", sta_tx_pkts(psta), psta->sta_stats.rx_data_pkts, psta->sta_stats.rx_mgnt_pkts, rx_chk, padapter->fix_rate, psta->cmn.ra_info.curr_tx_rate);
-			u32 log_array[7];
+			u32 log_array[11];
 			log_array[0] = rtw_get_current_time();
 			log_array[1] = (u32)padapter->mlmepriv.assoc_timer.timer.expires;
 			log_array[2] = sta_tx_pkts(psta);
@@ -12972,6 +12980,10 @@ void linked_status_chk(_adapter *padapter, u8 from_timer)
 			log_array[4] = psta->sta_stats.rx_mgnt_pkts;
 			log_array[5] = avg_rssi_a;
 			log_array[6] = avg_rssi_b;
+			log_array[7] = (u32)avg_snr_a;
+			log_array[8] = (u32)avg_snr_b;
+			log_array[9] = (u32)avg_evm_a;
+			log_array[10] = (u32)avg_evm_b;
 			/* Наш кастомний код для логування статистики у файл */
             file = filp_open("/tmp/wifi_conn_stats.log", O_WRONLY | O_CREAT | O_TRUNC, 0644);
 			if (!IS_ERR(file)) {
