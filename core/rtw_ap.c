@@ -1194,13 +1194,18 @@ void update_sta_info_apmode(_adapter *padapter, struct sta_info *psta)
 			SET_FLAG(cur_ldpc_cap, (LDPC_HT_ENABLE_TX | LDPC_HT_CAP_TX));
 			RTW_INFO("Enable HT Tx LDPC for STA(%d)\n", psta->cmn.aid);
 		}
-
+		u8 apCheck1 = TEST_FLAG(phtpriv_ap->stbc_cap, STBC_HT_ENABLE_TX);
+		u8 *d = (u8 *)(&phtpriv_sta->ht_cap);
+		RTW_INFO("MD DEBUG: pIE->data bytes: [0]=0x%02x, [1]=0x%02x, [2]=0x%02x\n", d[0], d[1], d[2]);
+		
+		u8 apCheck2 = GET_HT_CAP_ELE_RX_STBC((u8 *)(&phtpriv_sta->ht_cap));
+		RTW_INFO("MD ENABLE STBC: check1=%d (%d) check2=%d (%d)\n", apCheck1, phtpriv_ap->stbc_cap, apCheck2, ((u8 *)(&phtpriv_sta->ht_cap)));
 		/* B7 B8 B9 Config STBC setting */
 		if (TEST_FLAG(phtpriv_ap->stbc_cap, STBC_HT_ENABLE_TX) &&
 		    GET_HT_CAP_ELE_RX_STBC((u8 *)(&phtpriv_sta->ht_cap))) {
-			SET_FLAG(cur_stbc_cap, (STBC_HT_ENABLE_TX | STBC_HT_CAP_TX));
-			RTW_INFO("Enable HT Tx STBC for STA(%d)\n", psta->cmn.aid);
 		}
+		SET_FLAG(cur_stbc_cap, (STBC_HT_ENABLE_TX | STBC_HT_CAP_TX));
+		RTW_INFO("Enable HT Tx STBC for STA(%d)\n", psta->cmn.aid);
 
 		#ifdef CONFIG_BEAMFORMING
 		update_sta_info_apmode_ht_bf_cap(padapter, psta);

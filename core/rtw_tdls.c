@@ -488,7 +488,7 @@ void rtw_tdls_process_ht_cap(_adapter *padapter, struct sta_info *ptdls_sta, u8 
 			RTW_INFO("Enable HT Tx LDPC!\n");
 		}
 		ptdls_sta->htpriv.ldpc_cap = cur_ldpc_cap;
-
+		RTW_INFO("MD TDLS\n");
 		/* Config STBC setting */
 		if (TEST_FLAG(phtpriv->stbc_cap, STBC_HT_ENABLE_TX) && GET_HT_CAP_ELE_RX_STBC(data)) {
 			SET_FLAG(cur_stbc_cap, (STBC_HT_ENABLE_TX | STBC_HT_CAP_TX));
@@ -578,7 +578,7 @@ void rtw_tdls_process_vht_cap(_adapter *padapter, struct sta_info *ptdls_sta, u8
 
 	/* B5 Short GI for 80 MHz */
 	ptdls_sta->vhtpriv.sgi_80m = (GET_VHT_CAPABILITY_ELE_SHORT_GI80M(data) & pvhtpriv->sgi_80m) ? _TRUE : _FALSE;
-
+	RTW_INFO("MD TDLS\n");
 	/* B8 B9 B10 Rx STBC */
 	if (TEST_FLAG(pvhtpriv->stbc_cap, STBC_VHT_ENABLE_TX) &&
 	    GET_VHT_CAPABILITY_ELE_RX_STBC(data)) {

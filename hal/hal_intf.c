@@ -307,7 +307,9 @@ if (IS_HARDWARE_TYPE_8814A(adapter)) {
 	hal_data->trx_path_bmp = (tx_bmp << 4) | rx_bmp;
 	hal_data->NumTotalRFPath = 4;
 	hal_data->max_tx_cnt = hal_spec->max_tx_cnt;
+	RTW_INFO("MD RTL8814A  max_tx_cnt=%d\n", hal_data->max_tx_cnt);
 	hal_data->max_tx_cnt = rtw_min(hal_data->max_tx_cnt, rf_type_to_rf_tx_cnt(hal_data->rf_type));
+	RTW_INFO("MD RTL8814A  max_tx_cnt=%d, rfType=%d, fun=%d\n", hal_data->max_tx_cnt, hal_data->rf_type, rf_type_to_rf_tx_cnt(hal_data->rf_type));
 } else
 #endif
 {
@@ -350,10 +352,13 @@ if (IS_HARDWARE_TYPE_8814A(adapter)) {
 	hal_data->NumTotalRFPath = rtw_max(tx_path_num, rx_path_num);
 
 	hal_data->max_tx_cnt = hal_spec->max_tx_cnt;
+	RTW_INFO("MD max_tx_cnt1=%d, rfType=%d, reg=%d\n", hal_spec->max_tx_cnt, hal_data->rf_type, hal_spec->rf_reg_trx_path_bmp);
 	hal_data->max_tx_cnt = rtw_min(hal_data->max_tx_cnt, tx_path_num);
+	RTW_INFO("MD max_tx_cnt2=%d, txPathNum=%d, trx_path_bmp=%d, tx=%d, rx=%d\n", hal_data->max_tx_cnt, tx_path_num, trx_path_bmp, regsty->tx_path_lmt, regsty->rx_path_lmt);
 	if (hal_data->eeprom_max_tx_cnt)
 		hal_data->max_tx_cnt = rtw_min(hal_data->max_tx_cnt, hal_data->eeprom_max_tx_cnt);
-
+	RTW_INFO("MD max_tx_cnt3=%d, eeprom=%d\n", hal_data->max_tx_cnt, hal_data->eeprom_max_tx_cnt);
+	
 	if (1)
 		_dump_rf_path(RTW_DBGDUMP, adapter);
 }

@@ -13981,6 +13981,7 @@ GetHalDefVar(_adapter *adapter, HAL_DEF_VARIABLE variable, void *value)
 		#else
 		*(u8 *)value = hal_data->max_tx_cnt > 1 ? 1 : 0;
 		#endif
+		RTW_INFO("MD HAL_DEF_TX_STBC=%d\n", hal_data->max_tx_cnt);
 		break;
 	case HAL_DEF_EXPLICIT_BEAMFORMER:
 	case HAL_DEF_EXPLICIT_BEAMFORMEE:

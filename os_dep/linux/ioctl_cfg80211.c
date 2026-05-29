@@ -9763,12 +9763,15 @@ static void rtw_cfg80211_init_ht_capab_ex(_adapter *padapter
 	struct ht_priv		*phtpriv = &pmlmepriv->htpriv;
 	u8 stbc_rx_enable = _FALSE;
 
+	
 	rtw_ht_use_default_setting(padapter);
 
 	/* RX LDPC */
 	if (TEST_FLAG(phtpriv->ldpc_cap, LDPC_HT_ENABLE_RX))
 		ht_cap->cap |= IEEE80211_HT_CAP_LDPC_CODING;
 
+	RTW_INFO("MD DEBUG1: STBC_CAP=%d, pregRx=%d, tx=%d, rx=%d, band=%d\n", phtpriv->stbc_cap, pregistrypriv->rx_stbc, TEST_FLAG(phtpriv->stbc_cap, STBC_HT_ENABLE_TX), TEST_FLAG(phtpriv->stbc_cap, STBC_HT_ENABLE_RX), band);
+	
 	/* TX STBC */
 	if (TEST_FLAG(phtpriv->stbc_cap, STBC_HT_ENABLE_TX))
 		ht_cap->cap |= IEEE80211_HT_CAP_TX_STBC;
@@ -9809,14 +9812,15 @@ static void rtw_cfg80211_init_ht_capab(_adapter *padapter
 {
 	struct registry_priv *regsty = &padapter->registrypriv;
 	u8 rx_nss = 0;
-
+	RTW_INFO("MD DEBUG2: ht_enabled=%d, isSupport=%d\n", regsty->ht_enable, is_supported_ht(regsty->wireless_mode));
+	
 	if (!regsty->ht_enable || !is_supported_ht(regsty->wireless_mode))
 		return;
 
 	ht_cap->ht_supported = 1;
 
 	ht_cap->cap = IEEE80211_HT_CAP_MAX_AMSDU;
-
+	
 	if (TEST_FLAG(regsty->short_gi, BIT0))
 		ht_cap->cap |= IEEE80211_HT_CAP_SGI_20;
 	if (hal_is_bw_support(padapter, CHANNEL_WIDTH_40)
@@ -9829,7 +9833,8 @@ static void rtw_cfg80211_init_ht_capab(_adapter *padapter
 		if (TEST_FLAG(regsty->short_gi, BIT1))
 			ht_cap->cap |= IEEE80211_HT_CAP_SGI_40;
 	}
-
+	RTW_INFO("MD DEBUG3: shortGI=%d, band=%d, ht_cap=%d, isBwSupp=%d\n", TEST_FLAG(regsty->short_gi, BIT0), band, ht_cap->cap, hal_is_bw_support(padapter, CHANNEL_WIDTH_40));
+	
 	rtw_cfg80211_init_ht_capab_ex(padapter, ht_cap, band, rf_type);
 
 	/*

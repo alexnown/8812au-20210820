@@ -1910,6 +1910,11 @@ void HT_caps_handler(_adapter *padapter, PNDIS_802_11_VARIABLE_IEs pIE)
 
 	if (check_fwstate(pmlmepriv, WIFI_AP_STATE)) {
 		/* Config STBC setting */
+		u8 *d = (u8 *)pIE->data;
+		RTW_INFO("MD DEBUG AP: pIE->data bytes: [0]=0x%02x, [1]=0x%02x, [2]=0x%02x\n", d[0], d[1], d[2]);
+		u8 apCheck1 = TEST_FLAG(phtpriv->stbc_cap, STBC_HT_ENABLE_TX);
+		u8 apCheck2 = GET_HT_CAP_ELE_RX_STBC(pIE->data);
+		RTW_INFO("MD ENABLE STBC: check1=%d (%d) check2=%d (%d)\n", apCheck1, phtpriv->stbc_cap, apCheck2, pIE->data);
 		if (TEST_FLAG(phtpriv->stbc_cap, STBC_HT_ENABLE_TX) && GET_HT_CAP_ELE_RX_STBC(pIE->data)) {
 			SET_FLAG(cur_stbc_cap, STBC_HT_ENABLE_TX);
 			RTW_INFO("Enable HT Tx STBC !\n");
@@ -1943,12 +1948,18 @@ void HT_caps_handler(_adapter *padapter, PNDIS_802_11_VARIABLE_IEs pIE)
 			RTW_INFO("Enable HT Tx LDPC!\n");
 		}
 		phtpriv->ldpc_cap = cur_ldpc_cap;
-
+		u8 *d = (u8 *)pIE->data;
+		RTW_INFO("MD DEBUG STA: pIE->data bytes: [0]=0x%02x, [1]=0x%02x, [2]=0x%02x\n", d[0], d[1], d[2]);
+		u8 staCheck1 = TEST_FLAG(phtpriv->stbc_cap, STBC_HT_ENABLE_TX);
+		u8 staCheck2 = GET_HT_CAP_ELE_RX_STBC(pIE->data);
+		RTW_INFO("MD STA ENABLE STBC: check1=%d (%d) check2=%d (%d)\n", staCheck1, phtpriv->stbc_cap, staCheck2, pIE->data);
 		/* Config STBC setting */
 		if (TEST_FLAG(phtpriv->stbc_cap, STBC_HT_ENABLE_TX) && GET_HT_CAP_ELE_RX_STBC(pIE->data)) {
-			SET_FLAG(cur_stbc_cap, (STBC_HT_ENABLE_TX | STBC_HT_CAP_TX));
-			RTW_INFO("Enable HT Tx STBC!\n");
+			//SET_FLAG(cur_stbc_cap, (STBC_HT_ENABLE_TX | STBC_HT_CAP_TX));
+			//RTW_INFO("Enable HT Tx STBC!\n");
 		}
+		SET_FLAG(cur_stbc_cap, (STBC_HT_ENABLE_TX | STBC_HT_CAP_TX));
+		RTW_INFO("Enable HT Tx STBC!\n");
 		phtpriv->stbc_cap = cur_stbc_cap;
 
 #ifdef CONFIG_BEAMFORMING

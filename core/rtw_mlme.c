@@ -5161,12 +5161,14 @@ void	rtw_ht_use_default_setting(_adapter *padapter)
 
 	/* STBC */
 	rtw_hal_get_def_var(padapter, HAL_DEF_TX_STBC, (u8 *)&bHwSTBCSupport);
+	RTW_INFO("MD supSTBC_TX=%d, beforeClear=%d, stbc_cap=%d\n", bHwSTBCSupport, phtpriv->stbc_cap, pregistrypriv->stbc_cap, TEST_FLAG(pregistrypriv->stbc_cap, BIT5));
 	CLEAR_FLAGS(phtpriv->stbc_cap);
 	if (bHwSTBCSupport) {
 		if (TEST_FLAG(pregistrypriv->stbc_cap, BIT5))
 			SET_FLAG(phtpriv->stbc_cap, STBC_HT_ENABLE_TX);
 	}
 	rtw_hal_get_def_var(padapter, HAL_DEF_RX_STBC, (u8 *)&bHwSTBCSupport);
+	RTW_INFO("MD supSTBC_RX=%d, afterSet=%d\n", bHwSTBCSupport, phtpriv->stbc_cap, pregistrypriv->stbc_cap, TEST_FLAG(pregistrypriv->stbc_cap, BIT4));
 	if (bHwSTBCSupport) {
 		if (TEST_FLAG(pregistrypriv->stbc_cap, BIT4))
 			SET_FLAG(phtpriv->stbc_cap, STBC_HT_ENABLE_RX);
