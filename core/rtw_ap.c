@@ -519,7 +519,7 @@ void	expire_timeout_chk(_adapter *padapter)
 			continue;
 #endif
 		if (chk_sta_is_alive(psta) || !psta->expire_to) {
-			psta->expire_to = pstapriv->expire_to;
+			psta->expire_to = 10 * pstapriv->expire_to;
 			psta->keep_alive_trycnt = 0;
 			#if !defined(CONFIG_ACTIVE_KEEP_ALIVE_CHECK) && defined(CONFIG_80211N_HT)
 			psta->under_exist_checking = 0;

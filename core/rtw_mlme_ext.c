@@ -12946,11 +12946,11 @@ void linked_status_chk(_adapter *padapter, u8 from_timer)
 			/*issue delba when ap does not tx data packet that is Broadcom ap */
 			rtw_delba_check(padapter, psta, from_timer);
 #endif
-			if (chk_ap_is_alive(padapter, psta) == _FALSE)
+			/*if (chk_ap_is_alive(padapter, psta) == _FALSE)
 				rx_chk = _FAIL;
 
 			if (sta_last_tx_pkts(psta) == sta_tx_pkts(psta))
-				tx_chk = _FAIL;
+				tx_chk = _FAIL; */
 
 			u32 avg_rssi_a = 0;
 			u32 avg_rssi_b = 0;
